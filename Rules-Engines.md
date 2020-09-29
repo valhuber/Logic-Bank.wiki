@@ -117,8 +117,8 @@ rule execution is bound into update processing.
 
 ##### Multi-Table Logic Execution
 Let's look more carefully at how the
-__watch__, __react__ and __chain__ logid
-operations for multi-table transactions.
+__watch__, __react__ and __chain__ logic
+operates for multi-table transactions.
 Transactional systems can leverage the presumption that
 a set of updates is being applied to an _existing_ database:
 

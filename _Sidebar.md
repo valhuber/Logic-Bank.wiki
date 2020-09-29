@@ -6,7 +6,6 @@ Technology
 
 > [Rule Engines](Rules-Engines)
 
-> [Performance](Multi-Table-Logic-Execution)
 
 Explore Implementation
 
