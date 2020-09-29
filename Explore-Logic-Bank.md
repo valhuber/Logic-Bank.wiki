@@ -17,7 +17,7 @@ Issues?  [Try here](https://github.com/valhuber/fab-quick-start/wiki/Mac-Python-
 Using your IDE or command line: 
 ```
 git fork / clone
-cd python-rules
+cd Logic-Bank
 virtualenv venv
 source venv/bin/activate
 pip install -r requirements.txt
