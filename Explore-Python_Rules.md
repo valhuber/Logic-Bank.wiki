@@ -17,7 +17,7 @@ Issues?  [Try here](https://github.com/valhuber/fab-quick-start/wiki/Mac-Python-
 Using your IDE or command line: 
 ```
 git fork / clone
-cd python-rules
+cd logic-bank
 virtualenv venv
 source venv/bin/activate
 pip install -r requirements.txt
@@ -43,7 +43,7 @@ Using [this reference](https://packaging.python.org/tutorials/packaging-projects
 
 Acquire the setup software (initial, 1-time setup):
 ```
-cd python-rules
+cd logic-bank
 deactivate
 python setup.py install
 python3 -m pip install --user --upgrade twine
@@ -54,7 +54,7 @@ Creating the `dist`, **first time**
 Get a [Saved API Key](https://test.pypi.org/manage/account/#api-tokens)
 
 ```
-cd python-rules
+cd logic-bank
 deactivate
 python3 setup.py sdist bdist_wheel
 # verify this produced the dist folder; next command uploads to test Pypi
@@ -76,8 +76,8 @@ python3 -m twine upload  --skip-existing --repository testpypi dist/*
 To install locally (beware - may require 15 mins until new version is active.
 ```
 source venv/bin/activate
-pip uninstall python-rules
-pip install -i https://test.pypi.org/simple/ python-rules
+pip uninstall logic-bank
+pip install -i https://test.pypi.org/simple/ logic-bank
 ```
 
 #### Local pip
@@ -89,5 +89,5 @@ you can build the wheel and install locally:
 cd receiving_project
 virtualenv venv
 source venv/bin/activate
-pip install ../python-rules
+pip install ../logic-bank
 ```

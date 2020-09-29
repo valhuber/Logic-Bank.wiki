@@ -27,7 +27,7 @@ traditional hand-coded *procedural* `after_flush` events or triggers:
 
 | Consideration |      Declarative Rules    | Procedural (`after_flush`, Triggers, ...) |
 | ------------- | ------------- | --------- |
-| **Conciseness**  | **5 spreadsheet-like rules** implement the check-credit requirement (shown below) | The same logic requires **200 hundred of lines** of code [(shown here)](https://github.com/valhuber/python-rules/wiki/by-code) - a factor of 40:1|
+| **Conciseness**  | **5 spreadsheet-like rules** implement the check-credit requirement (shown below) | The same logic requires **200 hundred of lines** of code [(shown here)](https://github.com/valhuber/logic-bank/wiki/by-code) - a factor of 40:1|
 | **Performance** | SQLs are *automatically pruned and optimized* (examples below)| Optimizations require hand-code, often over-looked due to project time pressure |
 | **Quality** | Rules are *automatically re-used* over all transactions, minimizing missed corner-cases| Considerable test and debug is required to find and address all corner cases, with high risk of bugs |
 | **Agility** | Rule execution is *automatically re-ordered* per dependencies, simplifying iteration cycles<br><br>Business Users can read the rules, and collaborate<br><br>Collaboration is further supported by running screens - see also Fab-QuickStart below | Changes require code to be re-engineered, at substantial cost and time |
@@ -63,7 +63,7 @@ expressed in Python
   is automatically shared, whether for hand-written code (Flask apps, APIs)
   or via generators such as Flask AppBuilder.
 
- 3. The **python-rules** logic engine handles sqlalchemy `before_flush` events on
+ 3. The **logic_bank** logic engine handles sqlalchemy `before_flush` events on
 `Mapped Tables`
 
  4. The logic engine operates much like a spreadsheet:
@@ -284,7 +284,7 @@ Here's how rules can help.
 
 #### Working Software _Now_
 The examples above illustrate how just a few rules can replace 
-[pages of code](https://github.com/valhuber/python-rules/wiki/by-code).
+[pages of code](https://github.com/valhuber/logic-bank/wiki/by-code).
 
 #### Collaboration - Running Screens
 
