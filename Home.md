@@ -1,4 +1,5 @@
 # Rules to Automate Business Logic 
+##### Transaction Logic: half the system
 For most transaction-oriented database applications, backend database logic
 is a substantial portion of the effort.
 It includes _multi-table_ derivation and constraint logic,
@@ -9,16 +10,10 @@ database triggers, and/or stored procedures.
 The prevailing assumption is that such *domain-specific logic must surely be 
 domain-specific code.*  
 
+##### Problem: Code-intensive - time-consuming, error prone
 The problem is that this is a lot of code.  Often nearly half the
 effort for a transactional database-oriented systems,
 it is time-consuming, complex and error-prone.
-
-This project introduces a _declarative alternative_:
-you specify a set of **_spreadsheet-like rules,_**
-which are then executed by a login engine operating
-as a plugin to sqlalchemy.  As in a spreadsheet,
-there are dramatic gains in conciseness and clarity.
-     <br/>   
 
 #### Rules: 40X more concise, automatic optimization and re-use
 
