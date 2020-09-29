@@ -115,6 +115,10 @@ rule execution is bound into update processing.
 | **Integrity** | The system should ensure that *all* the rules are consistently enforced, in *all* cases | All ORM access enforces the rules |
 | **Architecture** | Logic should _automatically_ enforced over all apps and APIs | Logic enforcement is factored out of UI controllers, so shared over all apps and APIs |
 
+##### Multi-Table Logic Execution
+Let's look more carefully at how the
+__watch__, __react__ and __chain__ logid
+operations for multi-table transactions.
 Transactional systems can leverage the presumption that
 a set of updates is being applied to an _existing_ database:
 
