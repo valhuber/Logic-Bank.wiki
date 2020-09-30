@@ -12,7 +12,7 @@ User Project Operations
 
 > [Manual Code Comparison](by-code)
 
-> [Banking](Sample-Project-Banking)
+> [Banking](Sample-Project---Banking)
 
 Logic Bank Internals
 
