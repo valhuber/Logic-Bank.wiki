@@ -33,12 +33,15 @@ to facilitate comparison
    [`__init__.py`](https://github.com/valhuber/python-rules/blob/master/nw/nw_logic/__init__.py)
 * a test folder that runs various sample transactions
 
+#### Testing
 You can run the programs in the `nw/trans_tests` folder
 (note the generated log),
 and/or review this readme and the wiki.
 
 
-## Deploy to Pypi
+## Development Operations
+
+#### Deploy to Pypi
 Using [this reference](https://packaging.python.org/tutorials/packaging-projects/)...
 
 Acquire the setup software (initial, 1-time setup):
