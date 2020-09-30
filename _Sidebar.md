@@ -4,13 +4,13 @@
 
 User Project Operations
 
-> [By Manual Code](by-code)
+> [Install](Sample-Project---Setup)
 
 > [Flask AppBuilder Integration](Flask-App-Builder-Integration)
 
 > [Managing Rules](Managing-Rules)
 
-> [Install](Sample-Project---Setup)
+> [Manual Code Comparison](by-code)
 
 > [Banking](Explore-Logic-Bank)
 
