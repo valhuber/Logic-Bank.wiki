@@ -65,7 +65,7 @@ Logic Phase:		FLUSH   (sqlalchemy flush processing       	 - 2020-09-28 14:00:45
 
 #### Transfer Funds
 
-Inserts Withdrawal:
+Inserts SAVINGSTRANS:
 
 ```python
 withdrawl = models.SAVINGSTRANS(TransId=101, CustNum=2, AcctNum=3, DepositAmt=10, WithdrawlAmt=0, TransDate=trans_date)
