@@ -1,5 +1,34 @@
-# Rules to Automate Business Logic 
-##### Transaction Logic: half the system
+Use Logic Bank to govern SQLAlchemy
+update transaction logic - multi-table derivations, constraints,
+and actions such as sending mail or messages. Logic consists of:
+
+* **Rules - 40X** more concise
+using a spreadsheet-like paradigm, and
+
+* **Python - control and extensibility,**
+using standard functions and event handlers
+
+
+Features
+--------
+
+Logic Bank is:
+
+- **Extensible:** logic consists of rules (see below), plus standard Python code
+
+- **Multi-table:** rules like `sum` automate multi-table transactions
+
+- **Scalable:** rules are automatically pruned and optimized; for example, sums are processed as *1 row adjustment updates,* rather than expensive SQL aggregate queries
+
+- **Manageable:** develop and debug your rules in IDEs, manage it in SCS systems (such as `git`) using existing procedures
+
+
+Logic Bank can return meaningful savings in time and cost
+for your database oriented projects, as described below.
+
+
+# The Business Case for Logic Bank 
+#### Transaction Logic: half the system
 For most transaction-oriented database applications, backend database logic
 is a substantial portion of the effort.
 It includes _multi-table_ derivation and constraint logic,
@@ -10,41 +39,21 @@ database triggers, and/or stored procedures.
 The prevailing assumption is that such *domain-specific logic must surely be 
 domain-specific code.*  
 
-##### Problem: Code-intensive - time-consuming, error prone
+#### Problem: Code-intensive - time-consuming, error prone
 The problem is that this is a lot of code.  Often nearly half the
 effort for a transactional database-oriented systems,
 it is time-consuming, complex and error-prone.
 
-#### Rules: 40X more concise, automatic optimization and re-use
+#### Solution: Rules - 40X more concise, extensible, manageable
 
-This declarative, *rule-oriented* approach contrasts sharply with
-traditional hand-coded *procedural* `after_flush` events or triggers:
+The first 5 rules shown below represent the same logic
+as [this hand-coded alternative](by-code).
 
-| Consideration |      Declarative Rules    | Procedural (`after_flush`, Triggers, ...) |
-| ------------- | ------------- | --------- |
-| **Conciseness**  | **5 spreadsheet-like rules** implement the check-credit requirement (shown below) | The same logic requires **200 hundred of lines** of code [(shown here)](https://github.com/valhuber/python-rules/wiki/by-code) - a factor of 40:1|
-| **Performance** | SQLs are *automatically pruned and optimized* (examples below)| Optimizations require hand-code, often over-looked due to project time pressure |
-| **Quality** | Rules are *automatically re-used* over all transactions, minimizing missed corner-cases| Considerable test and debug is required to find and address all corner cases, with high risk of bugs |
-| **Agility** | Rule execution is *automatically re-ordered* per dependencies, simplifying iteration cycles<br><br>Business Users can read the rules, and collaborate<br><br>Collaboration is further supported by running screens - see also Fab-QuickStart below | Changes require code to be re-engineered, at substantial cost and time |
-| **Architecture** | Rules are extracted from UI controllers, so logic is _automatically re-used_ between apps and APIs | Manual logic is often coded in UI controllers; this eliminates re-use, leading to bugs and inconsistencies |
-
-This can represent a meaningful reduction in project delivery.
-Experience has shown that such rules can address *over 95%* of
-the backend logic, reducing such logic by **40X** (200 vs. 5).
-     <br/> 
-     
-     
-#### Extensible, Manageable, Debuggable
-
-Importantly, logic is:
-* **Low Code:** Rules are complemented by Python events,
-providing _extensibility,_ so you can address the last 5%
-* **Manageable:** logic is expressed in Python, enabling the use of
-standard IDE and Source Code Control systems
-* **Debuggable:** Debug your logic with logs that show which rules execute,
-and breakpoints in formula/constraint/action rules
-expressed in Python
-
+Logic consists of rules _and_ Python:
+rules are expressed in Python, and can invoke Python.
+This provides extensibility, and enables your logic
+to be edited, source-controlled and debugged using
+familiar tools and procedures.
 
 ## Architecture
 
@@ -85,24 +94,52 @@ from  [`nw/nw_logic/nw_rules_bank.py`](../blob/master/nw/nw_logic/nw_rules_bank.
 which implements the *check credit* requirement:
 ```python
 def activate_basic_check_credit_rules():
-    """ Check Credit Requirement:
-        * the balance must not exceed the credit limit,
-        * where the balance is the sum of the unshipped order totals
-        * which is the rollup of OrderDetail Price * Quantities:
     """
-    
-    Rule.constraint(validate=Customer, as_condition=lambda row: row.Balance <= row.CreditLimit,
+    Issues function calls to activate check credit rules, below.
+        These rules are executed not now, but on commits
+        Order is irrelevant - determined by system based on dependency analysis
+        Their inclusion in classes is for doc / convenience, no semantics
+
+    These rules apply to all transactions (automatic re-use), eg.
+    * place order
+    * change Order Detail product, quantity
+    * add/delete Order Detail
+    * ship / unship order
+    * delete order
+    * move order to new customer, etc
+    """
+
+    def units_in_stock(row: Product, old_row: Product, logic_row: LogicRow):
+        result = row.UnitsInStock - (row.UnitsShipped - old_row.UnitsShipped)
+        return result
+
+    Rule.constraint(validate=Customer,
+                    as_condition=lambda row: row.Balance <= row.CreditLimit,
                     error_msg="balance ({row.Balance}) exceeds credit ({row.CreditLimit})")
     Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal,
-             where=lambda row: row.ShippedDate is None)  # *not* a sql select sum
-    
+             where=lambda row: row.ShippedDate is None)  # *not* a sql select sum...
+
     Rule.sum(derive=Order.AmountTotal, as_sum_of=OrderDetail.Amount)
-    
+
     Rule.formula(derive=OrderDetail.Amount, as_expression=lambda row: row.UnitPrice * row.Quantity)
     Rule.copy(derive=OrderDetail.UnitPrice, from_parent=Product.UnitPrice)
 ```
+
+Here is a good example of extensibility - `activate_basic_check_credit_rules` also includes:
+```python
+    def congratulate_sales_rep(row: Order, old_row: Order, logic_row: LogicRow):
+        if logic_row.ins_upd_dlt == "ins" or True:  # logic engine fills parents for insert
+            sales_rep = row.SalesRep  # type : Employee
+            if sales_rep is None:
+                logic_row.log("no salesrep for this order")
+            else:
+                logic_row.log(f'Hi, {sales_rep.Manager.FirstName}, congratulate {sales_rep.FirstName} on their new order')
+
+    Rule.commit_row_event(on_class=Order, calling=congratulate_sales_rep)
+
+```
  
-We add 3 more rules to manage UnitsInStock:
+And finally, we add 3 more rules to manage UnitsInStock:
 * _when orders are shipped, reduce the UnitsInStock for the ordered items_
 ```python
     Rule.formula(derive=OrderDetail.ShippedDate, as_expression=lambda row: row.OrderHeader.ShippedDate)
