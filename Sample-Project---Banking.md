@@ -62,3 +62,12 @@ Logic Phase:		ROW LOGIC (sqlalchemy before_flush)			 - 2020-09-28 14:00:45,612 -
 Logic Phase:		COMMIT   									 - 2020-09-28 14:00:45,621 - logic_logger - DEBUG
 Logic Phase:		FLUSH   (sqlalchemy flush processing       	 - 2020-09-28 14:00:45,622 - logic_logger - DEBUG
 ```
+
+#### Transfer Funds
+
+Inserts Withdrawal:
+
+```python
+withdrawl = models.SAVINGSTRANS(TransId=101, CustNum=2, AcctNum=3, DepositAmt=10, WithdrawlAmt=0, TransDate=trans_date)
+print("\n\n - withdraw funds from checking trans: " + str(withdrawl))
+```
