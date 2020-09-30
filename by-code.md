@@ -5,7 +5,7 @@ approach to building logic by
 manual code.  Contrast first 
 5 rules below, which would otherwise
 require the 200 lines of code 
-shown here.
+described here.
 
 ## Logic Specifications (recap)
 The logic requirements can be summarized in the
