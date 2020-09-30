@@ -1,18 +1,16 @@
 [Overview](Home)
 
-[Managing Rules](Managing-Rules)
-
-Technology
-
-> [Rule Engines](Rules-Engines)
+[Rule Engines](Rules-Engines)
 
 User Project Operations
 
-> [By Manual Code](by-code)
+> [Install](Sample-Project---Setup)
 
 > [Flask AppBuilder Integration](Flask-App-Builder-Integration)
 
-> [Install](Sample-Project---Setup)
+> [Managing Rules](Managing-Rules)
+
+> [Manual Code Comparison](by-code)
 
 > [Banking](Explore-Logic-Bank)
 
