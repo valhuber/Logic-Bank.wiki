@@ -63,11 +63,11 @@ familiar tools and procedures.
 
  2. Your application makes calls on `sqlalchemy` for inserts, updates and deletes.
 
-    - By bundling transaction logic into sqlalchemy data access, your logic
+    - By bundling transaction logic into SQLAlchemy data access, your logic
   is automatically shared, whether for hand-written code (Flask apps, APIs)
   or via generators such as Flask AppBuilder.
 
- 3. The **logic_bank** logic engine handles sqlalchemy `before_flush` events on
+ 3. The **logic_bank** logic engine handles SQLAlchemy `before_flush` events on
 `Mapped Tables`
 
  4. The logic engine operates much like a spreadsheet:
@@ -77,8 +77,8 @@ which can **chain** to still other attributes that refer to
 _those_ changes.  Note these might be in different tables,
 providing automation for _multi-table logic_.
 
-Logic does not apply to updates outside sqlalchemy,
-or to sqlalchemy batch updates or unmapped sql updates.
+Logic does not apply to updates outside SQLAlchemy,
+or to SQLAllchemy batch updates or unmapped sql updates.
 
 ## Declaring Logic as Spreadsheet-like Rules
 To illustrate, let's use an adaption
@@ -175,10 +175,10 @@ The activation does not execute any logic.
 It simply registers some listeners, and loads the rules
 into memory.
 
-The rules run when you commit altered sqlalchemy row.
-No changes are required to the sqlalchemy api's.
+The rules run when you commit altered SQLAllchemy row.
+No changes are required to the SQLAllchemy api's.
 
-The engine gains control on sqlalchemy `after_flush`.
+The engine gains control on SQLAllchemy `after_flush`.
 It operates much as you might imagine a spreadsheet:
 
 * **Watch** - for inserts, deletes, and updates at the *attribute* level
