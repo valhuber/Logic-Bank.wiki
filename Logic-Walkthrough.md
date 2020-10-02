@@ -22,7 +22,7 @@ Open questions:
 
 ### Declaring Rules
 Rules are declared with function calls -
-see [nw-rules-bank](../blob/master/nw/nw_logic/nw_rules_bank.py),
+see [rules-bank](../blob/master/nw/logic/rules_bank.py),
 which looks like this:
 ```python
 Rule.constraint(validate=Customer, as_condition=lambda row: row.Balance <= row.CreditLimit,
@@ -70,10 +70,10 @@ desirable.
 
 Let's consider placing an order, and checking credit. The focus here is on multi-level roll-ups, to compute the balance and check it against the credit.
 
-Execution begins in [`trans_tests/add_order.py`](../blob/master/nw/trans_tests/add_order.py).
+Execution begins in [`logic_tests/add_order.py`](../blob/master/nw/logic_tests/add_order.py).
 
 The import statement `from nw.nw_logic import session` runs
-[`nw_logic/__init__`](../blob/master/nw/nw_logic/__init__.py),
+[`nw_logic/__init__`](../blob/master/nw/logic/__init__.py),
 which
 1. opens the database (create engine, conn etc)
 1. calls `rule_bank_setup.setup(session, engine)` to initialize the RuleBank
@@ -86,9 +86,9 @@ The RuleBank is a singleton, which
 maintains the rules for each mapped class.
 
 When `add_order.py` issues commit, SQLAlchemy invokes the
-[`before_flush listeners`](../blob/master/python_rules/exec_trans_logic/listeners.py),
+[`before_flush listeners`](../blob/master/logic_bank/exec_trans_logic/listeners.py),
 which, for each row:
-1. Creates a [LogicRow instance](../blob/master/python_rules/exec_row_logic/logic_row.py): this wraps the row and old_row
+1. Creates a [LogicRow instance](../blob/master/logic_bank/exec_row_logic/logic_row.py): this wraps the row and old_row
 2. LogicRow implements the logic for for `insert`, `delete` and `update` rows.
 This is the **core of the rules engine.**
 
@@ -123,7 +123,7 @@ did the salary change?)
 
 ```
 LogicRow finds the rules for that mapped table from the RuleBank,
-and executes the [rule_type instance](../blob/master/python_rules/rule_type).
+and executes the [rule_type instance](../blob/master/logic_bank/rule_type).
 
 For example, here are `formula_rules`:
 ```python
@@ -145,7 +145,7 @@ adjust the Order, which adjusts the Customer.
 
 This can be seen in the following log, resulting from client insertion
 of an `Order` and 2 `OrderDetails` in 
-[`add_order.py`](../blob/master/nw/trans_tests/add_order.py).  
+[`add_order.py`](../blob/master/nw/logic_tests/add_order.py).  
 * The indention indicates the chaining of multi-table logic across tables.
 * Row state is shown for each column, including *old values* [in brackets].
 
@@ -199,7 +199,7 @@ attributes
 
 Each `formula` has an `_exec_order`, which determines
 execution order.  It is set in
-[`rule_bank_setup.validate()`](../blob/master/python_rules/rule_bank/rule_bank_setup.py),
+[`rule_bank_setup.validate()`](../blob/master/logic_bank/rule_bank/rule_bank_setup.py),
 (and yes, detects cycles).
 
 Formulas are also pruned if their dependent attributes
@@ -207,7 +207,7 @@ are unchanged.  This is driven by `formula._dependencies`,
 which is list of attributes this rule refers to, including parent.attribute.
 
 This is set in the formula constructor which calls
-[`AbstractRule#parse_dependencies`](../blob/master/python_rules/rule_type/abstractrule.py).
+[`AbstractRule#parse_dependencies`](../blob/master/logic_bank/rule_type/abstractrule.py).
 
 ### Aggregates - Adjustments (1 per parent)
 The objective here is adjustment processing.  Also,
@@ -259,7 +259,7 @@ eg,
 This of course requires we track
 the child references to a parent, by role.
 We obtain that via
-[`rule_bank_withdraw.get_referring_children`](../blob/master/python_rules/rule_bank/rule_bank_withdraw.py):
+[`rule_bank_withdraw.get_referring_children`](../blob/master/logic_bank/rule_bank/rule_bank_withdraw.py):
 ```
 def get_referring_children(parent_logic_row: LogicRow) -> dict:
     """

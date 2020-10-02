@@ -90,7 +90,7 @@ as shown in the diagrams below.
 
 ##### Declare rules using Python
 Logic is declared as spreadsheet-like rules as shown below
-from  [`nw/nw_logic/nw_rules_bank.py`](../blob/master/nw/nw_logic/nw_rules_bank.py),
+from  [`nw/logic/rules_bank.py`](../blob/master/nw/logic/rules_bank.py),
 which implements the *check credit* requirement:
 ```python
 def activate_basic_check_credit_rules():
@@ -152,13 +152,13 @@ That _defines_ the rules; we _activate_ them as follows.
 
 ##### Activate Rules
 One of the test programs is 
-[`nw/trans_tests/add_order.py`](../blob/master/nw/trans_tests/add_order.py).
+[`nw/logic_tests/add_order.py`](../blob/master/nw/logic_tests/add_order.py).
 It activates the rules using this import:
 ```python
 from nw.nw_logic import session  # opens db, activates logic listener <--
 ```
  
-This executes [`nw/nw_logic/__init__.py`](../blob/master/nw/nw_logic/__init__.py),
+This executes [`nw/logic/__init__.py`](../blob/master/nw/logic/__init__.py),
 which sets up the rule engine:
 ```python
 by_rules = True  # True => use rules, False => use hand code (for comparison)
@@ -360,7 +360,7 @@ Customers, Orders, OrderDetails and Products.
 
 **Important** - the by-cde and by-rules approaches both
 share the same 
-[`init` module](../blob/master/nw/nw_logic/__init__.py)
+[`init` module](../blob/master/nw/logic/__init__.py)
 which opens the database.
 
 * It also copies a fresh database, so if you alter
