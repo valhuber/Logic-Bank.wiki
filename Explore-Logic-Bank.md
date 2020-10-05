@@ -35,7 +35,7 @@ to facilitate comparison
 * a test folder that runs various sample transactions
 
 #### Testing
-You can run the programs in the `nw/trans_tests` folder
+You can run the programs in the `nw/tests` folder
 (note the generated log),
 and/or review this readme and the wiki.
 
