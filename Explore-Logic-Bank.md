@@ -18,9 +18,10 @@ Using your IDE or command line:
 ```
 git fork / clone
 cd Logic-Bank
-virtualenv venv
-source venv/bin/activate
-pip install -r requirements.txt
+cd nw/basic_web_app
+# windows set FLASK_APP=app
+export FLASK_APP=app
+flask run
 ```
 The project includes:
 * the logic engine that executes the rules
