@@ -107,7 +107,7 @@ Operates as follows:
 2. Sum rules adjust `Savings.Deposits`
 3. Which chains to adjust `Customer.CheckingAcctBal`
 
-<figure><img src="../raw/master/images/banking/banking-transfer.PNG" width="500"></figure>
+<figure><img src="../raw/master/images/banking/banking-transfer.PNG" width="800"></figure>
 
 
 ```python
