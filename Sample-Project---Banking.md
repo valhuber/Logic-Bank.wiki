@@ -58,7 +58,7 @@ def activate_basic_rules():
 <figure><img src="../raw/master/images/banking/BankingDemoSchema.PNG" width="500"></figure>
 
 ## Sample Transactions in `transfer_funds.py`
-
+Let's explore [`banking/tests/transfer_funds.py`](../blob/master/banking/tests/transfer_funds.py)
 
 #### Step 1 - Deposit To Checking - inserts a `CHECKINGTRANS`
 
@@ -100,9 +100,11 @@ Logic Phase:		FLUSH   (sqlalchemy flush processing       	 - 2020-10-06 08:01:37
 
 #### Step 2 - Transfer Funds
 
-Insert a `TRANSFERFUND` row:
-1. Per Command Pattern, this runs `transfer_funds()` in the `Commit Logic` Phase
-2. This triggers the adjustments to the Checking and Customer rows
+Operates as follows:
+1. Client inserts a `TRANSFERFUND` row 
+   * Per Command Pattern, this runs `transfer_funds()` in the `Commit Logic` Phase
+   * It inserts `Savings` and `Checking` rows
+2. Sum rules adjust `Savings.Deposits`, which chains to adjust `Customer.CheckingAcctBal`
 
 ```python
 """
