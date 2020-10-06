@@ -52,10 +52,10 @@ def activate_basic_rules():
 ## Data Model
 <figure><img src="../raw/master/images/banking/BankingDemoSchema.PNG" width="500"></figure>
 
-## Sample Transactions
+## Sample Transactions in `transfer_funds.py`
 
 
-#### Deposit To Checking - inserts a `CHECKINGTRANS`
+#### Step 1 - Deposit To Checking - inserts a `CHECKINGTRANS`
 
 ```python
 deposit = models.CHECKINGTRANS(TransId=100, CustNum=2, AcctNum=2, DepositAmt=1000, WithdrawlAmt=0, TransDate=trans_date)
@@ -69,18 +69,26 @@ Which:
 
 Visible in the log:
 ```
-Logic Phase:		ROW LOGIC (sqlalchemy before_flush)			 - 2020-09-28 14:00:45,612 - logic_logger - DEBUG
-..CHECKINGTRANS[100] {Insert - client} AcctNum: 2, ChkNo: None, CustNum: 2, DepositAmt: 1000, ImageURL: None, Total: None, TransDate: 2020-10-01 00:00:00, TransId: 100, WithdrawlAmt: 0  row@: 0x103bdf2e0 - 2020-09-28 14:00:45,613 - logic_logger - DEBUG
-..CHECKINGTRANS[100] {Formula Total} AcctNum: 2, ChkNo: None, CustNum: 2, DepositAmt: 1000, ImageURL: None, Total: 1000, TransDate: 2020-10-01 00:00:00, TransId: 100, WithdrawlAmt: 0  row@: 0x103bdf2e0 - 2020-09-28 14:00:45,616 - logic_logger - DEBUG
-....CHECKING[2 | 2] {Update - Adjusting CHECKING} AcctNum: 2, AcctType: C, AvailableBalance: 0.00, CreditCode: 1, CreditLimit: 0.00, CurrentBalance: 0.00, CustNum: 2, Deposits:  [0.00-->] 1000.00, ItemCount:  [0-->] 1, Withdrawls: 0.00  row@: 0x103dee790 - 2020-09-28 14:00:45,617 - logic_logger - DEBUG
-....CHECKING[2 | 2] {Formula AvailableBalance} AcctNum: 2, AcctType: C, AvailableBalance:  [0.00-->] 1000.00, CreditCode: 1, CreditLimit: 0.00, CurrentBalance: 0.00, CustNum: 2, Deposits:  [0.00-->] 1000.00, ItemCount:  [0-->] 1, Withdrawls: 0.00  row@: 0x103dee790 - 2020-09-28 14:00:45,617 - logic_logger - DEBUG
-......CUSTOMER[2] {Update - Adjusting CUSTOMER} CheckingAcctBal:  [0.00-->] 1000.00, City: Ormond, CustNum: 2, Name: Tyler, Phone: None, SavingsAcctBal: 0.00, State: FL, Street: 123 main, TotalBalance: 0.00, ZIP: 32751, emailAddress: None  row@: 0x103e02820 - 2020-09-28 14:00:45,620 - logic_logger - DEBUG
-......CUSTOMER[2] {Formula TotalBalance} CheckingAcctBal:  [0.00-->] 1000.00, City: Ormond, CustNum: 2, Name: Tyler, Phone: None, SavingsAcctBal: 0.00, State: FL, Street: 123 main, TotalBalance:  [0.00-->] 1000.00, ZIP: 32751, emailAddress: None  row@: 0x103e02820 - 2020-09-28 14:00:45,620 - logic_logger - DEBUG
-Logic Phase:		COMMIT   									 - 2020-09-28 14:00:45,621 - logic_logger - DEBUG
-Logic Phase:		FLUSH   (sqlalchemy flush processing       	 - 2020-09-28 14:00:45,622 - logic_logger - DEBUG
+Customer Account Deposit Checking Setup - Deposit $100 to CHECKINGTRANS 
+
+Logic Phase:		BEFORE COMMIT          						 - 2020-10-06 08:01:37,290 - logic_logger - DEBUG
+Logic Phase:		ROW LOGIC (sqlalchemy before_flush)			 - 2020-10-06 08:01:37,290 - logic_logger - DEBUG
+/Users/val/python/pycharm/Logic-Bank/venv/lib/python3.8/site-packages/sqlalchemy/sql/sqltypes.py:661: SAWarning: Dialect sqlite+pysqlite does *not* support Decimal objects natively, and SQLAlchemy must convert from floating point - rounding errors and other issues may occur. Please consider storing Decimal numbers as strings or integers on this platform for lossless storage.
+  util.warn(
+..CHECKINGTRANS[1] {Insert - client} AcctNum: 1, ChkNo: None, CustNum: 1, DepositAmt: 100, ImageURL: None, Total: None, TransDate: 2020-10-01 00:00:00, TransId: 1, WithdrawlAmt: 0  row@: 0x10ee03850 - 2020-10-06 08:01:37,292 - logic_logger - DEBUG
+..CHECKINGTRANS[1] {Formula Total} AcctNum: 1, ChkNo: None, CustNum: 1, DepositAmt: 100, ImageURL: None, Total: 100, TransDate: 2020-10-01 00:00:00, TransId: 1, WithdrawlAmt: 0  row@: 0x10ee03850 - 2020-10-06 08:01:37,321 - logic_logger - DEBUG
+....CHECKING[1 | 1] {Update - Adjusting CHECKING} AcctNum: 1, AcctType: C, AvailableBalance: 0.00, CreditCode: 1, CreditLimit: 1000.00, CurrentBalance: 0.00, CustNum: 1, Deposits:  [0.00-->] 100.00, ItemCount:  [0-->] 1, Withdrawls: 0.00  row@: 0x10f876310 - 2020-10-06 08:01:37,324 - logic_logger - DEBUG
+....CHECKING[1 | 1] {Formula AvailableBalance} AcctNum: 1, AcctType: C, AvailableBalance:  [0.00-->] 100.00, CreditCode: 1, CreditLimit: 1000.00, CurrentBalance: 0.00, CustNum: 1, Deposits:  [0.00-->] 100.00, ItemCount:  [0-->] 1, Withdrawls: 0.00  row@: 0x10f876310 - 2020-10-06 08:01:37,325 - logic_logger - DEBUG
+......CUSTOMER[1] {Update - Adjusting CUSTOMER} CheckingAcctBal:  [0.00-->] 100.00, City: Daytona Beach, CustNum: 1, Name: Tyler Bank, Phone: 5556078094, SavingsAcctBal: 0.00, State: FL, Street: 1234 N BEACH ST, TotalBalance: 0.00, ZIP: 32174, emailAddress: tyler.bank@acme.com  row@: 0x10f876250 - 2020-10-06 08:01:37,335 - logic_logger - DEBUG
+......CUSTOMER[1] {Formula TotalBalance} CheckingAcctBal:  [0.00-->] 100.00, City: Daytona Beach, CustNum: 1, Name: Tyler Bank, Phone: 5556078094, SavingsAcctBal: 0.00, State: FL, Street: 1234 N BEACH ST, TotalBalance:  [0.00-->] 100.00, ZIP: 32174, emailAddress: tyler.bank@acme.com  row@: 0x10f876250 - 2020-10-06 08:01:37,336 - logic_logger - DEBUG
+Logic Phase:		COMMIT   									 - 2020-10-06 08:01:37,340 - logic_logger - DEBUG
+Logic Phase:		FLUSH   (sqlalchemy flush processing       	 - 2020-10-06 08:01:37,340 - logic_logger - DEBUG
+
+..CUSTOMER[1] {Customer Account Deposit Checking Setup OK - balance is 100} CheckingAcctBal:  [0.00-->] 100.00, City: Daytona Beach, CustNum: 1, Name: Tyler Bank, Phone: 5556078094, SavingsAcctBal: 0.00, State: FL, Street: 1234 N BEACH ST, TotalBalance:  [0.00-->] 100.00, ZIP: 32174, emailAddress: tyler.bank@acme.com  row@: 0x10f876250 - 2020-10-06 08:01:37,358 - logic_logger - DEBUG
+
 ```
 
-#### Transfer Funds
+#### Step 2 - Transfer Funds
 
 Per Command Pattern, insert a `TRANSFERFUND row:
 
