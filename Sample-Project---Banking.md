@@ -80,7 +80,7 @@ session.add(deposit)
 
 The portion of the log from the main test:
 ```python
-Transfer 10 from checking to savings
+Transfer 10 from checking to savings (main test) 
 
 Logic Phase:		BEFORE COMMIT          						 - 2020-10-06 07:57:35,962 - logic_logger - DEBUG
 Logic Phase:		ROW LOGIC (sqlalchemy before_flush)			 - 2020-10-06 07:57:35,962 - logic_logger - DEBUG
