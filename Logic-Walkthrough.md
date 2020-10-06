@@ -72,8 +72,8 @@ Let's consider placing an order, and checking credit. The focus here is on multi
 
 Execution begins in [`nw/tests/add_order.py`](../blob/master/nw/tests/add_order.py).
 
-The import statement `from nw.nw_logic import session` runs
-[`nw_logic/__init__`](../blob/master/nw/logic/__init__.py),
+The import statement `from nw.nw.logic import session` runs
+[`nw/logic/__init__`](../blob/master/nw/logic/__init__.py),
 which
 1. opens the database (create engine, conn etc)
 1. calls `rule_bank_setup.setup(session, engine)` to initialize the RuleBank
