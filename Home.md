@@ -337,7 +337,8 @@ This project has already generated such an app, which you can run like this
 constraint message not properly shown).
 
 ```
-cd nw_app
+cd nw/basic_web_app
+# Windows: set FLASK_APP=app
 export FLASK_APP=app
 flask run
 ```
