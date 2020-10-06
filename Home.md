@@ -57,7 +57,7 @@ familiar tools and procedures.
 
 ## Architecture
 
-<figure><img src="../raw/master/images/architecture.png" width="800"><figcaption>Architecture</figcaption></figure>
+<figure><img src="../raw/master/images/architecture.png" width="800"></figure>
 
  1. Your logic is **declared** as Python functions (see example below).
 
