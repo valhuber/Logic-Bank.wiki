@@ -100,7 +100,9 @@ Logic Phase:		FLUSH   (sqlalchemy flush processing       	 - 2020-10-06 08:01:37
 
 #### Step 2 - Transfer Funds
 
-Per Command Pattern, insert a `TRANSFERFUND row:
+Insert a `TRANSFERFUND` row:
+1. Per Command Pattern, this runs `transfer_funds()` in the `Commit Logic` Phase
+2. This triggers the adjustments to the Checking and Customer rows
 
 ```python
 """
