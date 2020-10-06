@@ -57,7 +57,7 @@ familiar tools and procedures.
 
 ## Architecture
 
-<figure><img src="../raw/master/images/architecture.png" width="500"><figcaption>Architecture</figcaption></figure>
+<figure><img src="../raw/master/images/architecture.png" width="800"><figcaption>Architecture</figcaption></figure>
 
  1. Your logic is **declared** as Python functions (see example below).
 
@@ -78,7 +78,7 @@ _those_ changes.  Note these might be in different tables,
 providing automation for _multi-table logic_.
 
 Logic does not apply to updates outside SQLAlchemy,
-or to SQLAllchemy batch updates or unmapped sql updates.
+or to SQLAlchemy batch updates or unmapped sql updates.
 
 ## Declaring Logic as Spreadsheet-like Rules
 To illustrate, let's use an adaption
@@ -175,10 +175,10 @@ The activation does not execute any logic.
 It simply registers some listeners, and loads the rules
 into memory.
 
-The rules run when you commit altered SQLAllchemy row.
-No changes are required to the SQLAllchemy api's.
+The rules run when you commit altered SQLAlchemy row.
+No changes are required to the SQLAlchemy API's.
 
-The engine gains control on SQLAllchemy `after_flush`.
+The engine gains control on SQLAlchemy `after_flush`.
 It operates much as you might imagine a spreadsheet:
 
 * **Watch** - for inserts, deletes, and updates at the *attribute* level
@@ -198,7 +198,7 @@ dozen transactions.  Here we look at 2 simple examples:
 * **Add Order (Check Credit) -** enter an order/orderdetails,
 and rollup to AmountTotal / Balance to check CreditLimit
 
-* **Ship / Unship an Order (Adjust Balance) -** when an Order's `DateShippped`
+* **Ship / Unship an Order (Adjust Balance) -** when an Order's `DateShipped`
 is changed, adjust the Customers `Balance`
 
 These representatively complex transactions illustrate
@@ -266,9 +266,9 @@ logic operates for multi-table transactions,
 
 #### Example: Ship Order - Pruning, Adjustment and Cascade
 
-<figure><img src="../raw/master/images/ship-order.png" width="500"><figcaption>The <b>ship / unship order</b> example illustrates pruning and adjustment:<br/></figcaption></figure>  
+<figure><img src="../raw/master/images/ship-order.png" width="500"></figure>  
   <br/>
-
+The `upd_order_shipped` example illustrates pruning and adjustment:
 If `DueDate` is altered, nothing is dependent on that,
 so the rule is **pruned** from the logic execution.  The result
 is a 1 row transaction - zero SQL overhead from rules.
@@ -321,27 +321,38 @@ Here's how rules can help.
 The examples above illustrate how just a few rules can replace 
 [pages of code](https://github.com/valhuber/python-rules/wiki/by-code).
 
-#### Collaboration - Running Screens
-
 Certainly business users are more easily able to
-read rules than code.  But honestly, rules are
+read rules than code.  But still, rules are
 pretty abstract.
 
 Business users relate best to actual working pages -
-_their_ intepretation of working software.
+_their_ interpretation of working software.
 The [fab-quick-start](https://github.com/valhuber/fab-quick-start/wiki)
-project enables you to build basic web app in minutes.
+project enables you to build a basic web app in minutes.
+
+
+<figure><img src="../raw/master/images/fab.png" width="800"></figure>
 
 This project has already generated such an app, which you can run like this
-(note: work in progress - rules enforced,
-constraint message not properly shown).
+once you've finished the Installation process:
 
 ```
+cd Logic-Bank
 cd nw/basic_web_app
-# Windows: set FLASK_APP=app
+# windows set FLASK_APP=app
 export FLASK_APP=app
 flask run
 ```
+
+Login: user = admin, password = p
+
+You can
+1. Navigate to Order 11011 (a _multi-page_ web app)
+2. Click Edit so you can make changes
+3. Change the Shipped Date
+3. Verify logic enforcement
+    * The web app has been [configured](../../wiki/Flask-App-Builder-Integration) to activate the rules
+    * The logic for this update [is interesting](../../wiki/home#example-ship-order---pruning-adjustment-and-cascade) - check out the console log
 
 #### Iteration
 Rules are _self-organizing_ - they recognize their interdependencies,
