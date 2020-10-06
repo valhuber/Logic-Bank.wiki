@@ -7,6 +7,11 @@ integrated with Python event.
 def activate_basic_rules():
 
     def transfer_funds(row: TRANSFERFUND, old_row: TRANSFERFUND, logic_row: LogicRow):
+        """
+        Command Pattern: insert (and save) transfer_funds row
+
+        Rules then adjust Checking and Customer rollups, and validate credit
+        """
         if logic_row.ins_upd_dlt == "ins" or True:  # logic engine fills parents for insert
             logic_row.log("Transfer from source to target")
             fromCustNum = row.FromCustNum
