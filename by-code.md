@@ -35,7 +35,7 @@ and rollup to AmountTotal / Balance to check CreditLimit
 is changed, adjust the Customers balance
 
 These required about 200 lines of code (not counting shareable logic in utils):
-* 20 in `__init__.py` to set up listeners [`code here`](../blob/master/nw/logic/__init__.py)
+* 20 in `__init__.py` to set up listeners ([code here](../blob/master/nw/logic/__init__.py))
 * 90 in `nw/logic/legacy/order_code.py` for Order code ([code here](../blob/master/nw/logic/legacy/order_code.py))
 * 90 in `nw/logic/legacy/order_detail_code.py` for OrderDetail code ([code here](../blob/master/nw/logic/legacy/order_detail_code.py))
 
