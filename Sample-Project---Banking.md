@@ -65,17 +65,16 @@ Logic Phase:		FLUSH   (sqlalchemy flush processing       	 - 2020-09-28 14:00:45
 
 #### Transfer Funds
 
-Inserts SAVINGSTRANS and CHECKINGTRANS:
+Per Command Pattern, insert a `TRANSFERFUND row:
 
 ```python
-withdrawl = models.SAVINGSTRANS(TransId=101, CustNum=2, AcctNum=3, DepositAmt=10, WithdrawlAmt=0, TransDate=trans_date)
-print("\n\n - withdraw funds from checking trans: " + str(withdrawl))
-session.add(withdrawl)
-
-deposit = models.CHECKINGTRANS(TransId=101,CustNum=2, AcctNum=2,
-                               DepositAmt=0, WithdrawlAmt=10, TransDate=trans_date)
-print("\n\n - deposit to savings trans: " + str(deposit))
-session.add(deposit)
+"""
+    ********* Transfer 10 from checking to savings (main test) *********
+"""
+transfer = models.TRANSFERFUND(TransId=2, FromCustNum=1, FromAcct=1, ToCustNum=1, ToAcct=1, TransferAmt=10, TransDate=trans_date)
+print("\n\nTransfer 10 from checking to savings (main test) ")
+session.add(transfer)
+session.commit()
 ```
 
 The portion of the log from the main test:
