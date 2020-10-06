@@ -1,4 +1,4 @@
-# By Rules
+# Logic Engine Internals - Walkthrough
 
 ## Assumptions
 Rules are associated with Mapped Tables and their Columns.  You can think of
