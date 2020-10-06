@@ -266,7 +266,7 @@ logic operates for multi-table transactions,
 ##### Logic Logging
 Logic execution logs all rules that fire, to aid in debugging.
 * Log indention shows multi-table chaining.
-* Logged row state shows the _reason_ that caused the update (e.g., client, sum adjustment), and old and new values
+* Logged row state shows the _{reason}_ that caused the update (e.g., client, sum adjustment), and old and new values
 ```python
 Logic Phase:		BEFORE COMMIT          						 - 2020-10-05 20:23:26,050 - logic_logger - DEBUG
 Logic Phase:		ROW LOGIC (sqlalchemy before_flush)			 - 2020-10-05 20:23:26,050 - logic_logger - DEBUG
