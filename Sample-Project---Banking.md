@@ -55,7 +55,7 @@ def activate_basic_rules():
 ```
 
 ## Data Model
-<figure><img src="../raw/master/images/banking/BankingDemoSchema.PNG" width="500"></figure>
+<figure><img src="../raw/master/images/banking/BankingDemoSchema.PNG" width="800"></figure>
 
 ## Sample Transactions in `transfer_funds.py`
 Let's explore [`banking/tests/transfer_funds.py`](../blob/master/banking/tests/transfer_funds.py)
@@ -107,7 +107,7 @@ Operates as follows:
 2. Sum rules adjust `Savings.Deposits`
 3. Which chains to adjust `Customer.CheckingAcctBal`
 
-<figure><img src="../raw/master/images/banking/banking-transfer.PNG" width="800"></figure>
+<figure><img src="../raw/master/images/banking/banking-transfer.png" width="800"></figure>
 
 
 ```python
