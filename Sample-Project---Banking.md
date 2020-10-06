@@ -58,7 +58,12 @@ def activate_basic_rules():
 #### Step 1 - Deposit To Checking - inserts a `CHECKINGTRANS`
 
 ```python
-deposit = models.CHECKINGTRANS(TransId=100, CustNum=2, AcctNum=2, DepositAmt=1000, WithdrawlAmt=0, TransDate=trans_date)
+trans_date = datetime(2020, 10, 1)
+deposit = models.CHECKINGTRANS(TransId=1, CustNum=1, AcctNum=1,
+                               DepositAmt=100, WithdrawlAmt=0, TransDate=trans_date)
+print("\n\nCustomer Account Deposit Checking Setup - Deposit $100 to CHECKINGTRANS ")
+session.add(deposit)
+session.commit()
 ```
 
 Which:
