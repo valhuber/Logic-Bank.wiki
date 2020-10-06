@@ -104,7 +104,11 @@ Operates as follows:
 1. Client inserts a `TRANSFERFUND` row 
    * Per Command Pattern, this runs `transfer_funds()` in the `Commit Logic` Phase
    * It inserts `Savings` and `Checking` rows
-2. Sum rules adjust `Savings.Deposits`, which chains to adjust `Customer.CheckingAcctBal`
+2. Sum rules adjust `Savings.Deposits`
+3. Which chains to adjust `Customer.CheckingAcctBal`
+
+<figure><img src="../raw/master/images/banking/banking-transfer.PNG" width="500"></figure>
+
 
 ```python
 """
