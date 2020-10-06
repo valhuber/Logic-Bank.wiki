@@ -372,7 +372,7 @@ with a few rollup columns added.
 For those not familiar, this is basically
 Customers, Orders, OrderDetails and Products.
 
-**Important** - the by-cde and by-rules approaches both
+**Important** - the by-code and by-rules approaches both
 share the same 
 [`init` module](../blob/master/nw/logic/__init__.py)
 which opens the database.
