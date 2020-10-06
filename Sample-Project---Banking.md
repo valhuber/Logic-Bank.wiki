@@ -5,9 +5,23 @@ integrated with Python event.
 ## Logic
 ```python
 def activate_basic_rules():
-    def transferFunds(row: TRANSFERFUND, old_row: TRANSFERFUND, logic_row: LogicRow):
+
+    def transfer_funds(row: TRANSFERFUND, old_row: TRANSFERFUND, logic_row: LogicRow):
         if logic_row.ins_upd_dlt == "ins" or True:  # logic engine fills parents for insert
-            print("Transfer from source to target")
+            logic_row.log("Transfer from source to target")
+            fromCustNum = row.FromCustNum
+            toCustNum = row.ToCustNum
+            acctNum = row.FromAcct
+            trans_date = datetime.datetime(2020, 10, 1)
+            transferAmt = row.TransferAmt
+            transID = row.TransId
+            # need to lookup the From Acct to see if it is checking or savings - that way we can reverse the flow
+            deposit = models.SAVINGSTRANS(TransId=transID, CustNum=toCustNum, AcctNum=acctNum, DepositAmt=transferAmt, WithdrawlAmt=0,
+                                          TransDate=trans_date)
+            logic_row.insert("Deposit to savings", deposit)
+            withdrawal = models.CHECKINGTRANS(TransId=transID, CustNum=fromCustNum, AcctNum=acctNum,
+                                             DepositAmt=0, WithdrawlAmt=transferAmt, TransDate=trans_date)
+            logic_row.insert("Withdraw from CHECKINGTRANS", withdrawal)
 
     Rule.sum(derive=CHECKING.Deposits, as_sum_of=CHECKINGTRANS.DepositAmt)
     Rule.sum(derive=CHECKING.Withdrawls, as_sum_of=CHECKINGTRANS.WithdrawlAmt)
@@ -18,8 +32,11 @@ def activate_basic_rules():
     Rule.sum(derive=CUSTOMER.SavingsAcctBal, as_sum_of=SAVING.AvailableBalance)
     Rule.formula(derive=CUSTOMER.TotalBalance, as_expression=lambda row: row.CheckingAcctBal + row.SavingsAcctBal)
     Rule.constraint(validate=CUSTOMER,
-                    as_condition=lambda row: row.TotalBalance >= 0,
-                    error_msg="You balance ({row.TotalBalance}) is less than 0)")
+                    as_condition=lambda row: row.CheckingAcctBal >= 0,
+                    error_msg="Your Checking balance of ({row.CheckingAcctBal}) is less than 0)")
+    Rule.constraint(validate=CUSTOMER,
+                    as_condition=lambda row: row.SavingsAcctBal >= 0,
+                    error_msg="Your Savings balance of ({row.SavingsAcctBal}) is less than 0)")
 
     Rule.sum(derive=SAVING.Withdrawls, as_sum_of=SAVINGSTRANS.WithdrawlAmt)
     Rule.sum(derive=SAVING.Deposits, as_sum_of=SAVINGSTRANS.DepositAmt)
@@ -29,7 +46,7 @@ def activate_basic_rules():
     Rule.formula(derive=CHECKINGTRANS.Total, as_expression=lambda row: row.DepositAmt - row.WithdrawlAmt)
     Rule.formula(derive=SAVINGSTRANS.Total, as_expression=lambda row: row.DepositAmt - row.WithdrawlAmt)
 
-    Rule.commit_row_event(on_class=TRANSFERFUND, calling=transferFunds)
+    Rule.commit_row_event(on_class=TRANSFERFUND, calling=transfer_funds)
 ```
 
 ## Data Model
