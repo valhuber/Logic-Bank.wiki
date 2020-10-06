@@ -16,6 +16,6 @@ User Project Operations
 
 Logic Bank Internals
 
-> [Code Walk-through](Logic-Walkthrough)
+> [Logic Walk-through](Logic-Walkthrough)
 
 > [Install and DevOps](Explore-Logic-Bank)
