@@ -1,7 +1,7 @@
 Skeptical?  You should be.  Taking a rule-based approach to
 logic has serious implications for performance, quality and manageability.
 
-And, let's be honest, rules engines have gotten a bit of a bad rap
+And, let's face it, rules engines have gotten a bit of a bad rap
 for transaction logic, mainly for performance.
 That's because there are different _types_ of rules engines
 (process, decision and transaction), and only transaction
