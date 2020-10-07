@@ -1,5 +1,3 @@
-# By Code
-
 This page shows a conventional
 approach to building logic by
 manual code.  Contrast first 
