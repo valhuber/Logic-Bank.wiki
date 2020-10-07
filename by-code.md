@@ -20,22 +20,16 @@ Rule.sum(derive=Order.AmountTotal, as_sum_of=OrderDetail.Amount)
 
 Rule.formula(derive=OrderDetail.Amount, as_expression=lambda row: row.UnitPrice * row.Quantity)
 Rule.copy(derive=OrderDetail.UnitPrice, from_parent=Product.UnitPrice)
-Rule.formula(derive=OrderDetail.ShippedDate, as_expression=lambda row: row.OrderHeader.ShippedDate)
-
-Rule.sum(derive=Product.UnitsShipped, as_sum_of=OrderDetail.Quantity,
-         where="row.ShippedDate is not None")
-Rule.formula(derive=Product.UnitsInStock, calling=units_shipped)
 ```
 
 The specification addresses around a
 dozen transactions.  Here we look at:
+
 * **Add Order (Check Credit) -** enter an order/orderdetails,
 and rollup to AmountTotal / Balance to check CreditLimit
+
 * **Ship / Unship an Order (Adjust Balance) -** when an Order's DateShippped
 is changed, adjust the Customers balance
-
-> Note: the `test` asserts fail since counts are not implemented
->in the legacy code
 
 ## Legacy code
 These requirements required about 200 lines of legacy code (not counting shareable logic in utils):
@@ -44,7 +38,12 @@ These requirements required about 200 lines of legacy code (not counting shareab
 * 90 in `nw/logic/legacy/order_detail_code.py` for OrderDetail code ([code here](../blob/master/nw/logic/legacy/order_detail_code.py))
 * 20 in `nw/logic/legacy/customer_code.py` for OrderDetail code ([code here](../blob/master/nw/logic/legacy/customer_code.py))
 
-The by-hand code **does not** address the cascade of ShippedDate into OrderDetails, nor its adjustment to Products.
+To facilitate comparison, the legacy code is strictly focused on the 5 rules above:
+
+* The by-hand code **does not** address the cascade of ShippedDate into OrderDetails,
+nor its adjustment to Products.
+
+* `test` asserts fail since counts are not implemented in the legacy code
 
 ## Add Order: Check Credit
 
