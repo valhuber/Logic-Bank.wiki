@@ -60,10 +60,10 @@ The import statement `from nw.nw_logic import session` runs
 which opens the database and registers the listeners.
 
 When `add_order.py` issues commit, sqlalchemy invokes the
-[`listeners`](../blob/master/nw/logic/__init__.py).
+[`listeners`](../blob/master/nw/logic/legacy/setup.py).
 These forward `before_flush` events to 
 [`nw/logic/legacy/order_details_code.py`](../blob/master/nw/logic/legacy/order_detail_code.py)
-and [`nw/logic/legacy/order_code.py`](../blob/master/nw/nlogic/legacy/order_code.py).
+and [`nw/logic/legacy/order_code.py`](../blob/master/nw/logic/legacy/order_code.py).
 
 
 ### Adjustment Logic
