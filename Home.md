@@ -152,7 +152,7 @@ That _defines_ the rules; we _activate_ them as follows.
 
 ##### Activate Rules
 One of the test programs is 
-[`nw/logic_tests/add_order.py`](../blob/master/nw/logic_tests/add_order.py).
+[`nw/tests/add_order.py`](../blob/master/nw/tests/add_order.py).
 It activates the rules using this import:
 ```python
 from nw.nw_logic import session  # opens db, activates logic listener <--
