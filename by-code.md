@@ -1,5 +1,3 @@
-# By Code
-
 This page shows a conventional
 approach to building logic by
 manual code.  Contrast first 
@@ -11,15 +9,20 @@ described here.
 The logic requirements can be summarized in the
 following rule-based specification:
 ```python
-Rule.constraint(validate=Customer, as_condition=lambda row: row.Balance <= row.CreditLimit,
+Rule.constraint(validate=Customer,
+                as_condition=lambda row: row.Balance <= row.CreditLimit,
                 error_msg="balance ({row.Balance}) exceeds credit ({row.CreditLimit})")
-Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal,
+Rule.sum(derive=Customer.Balance,
+         as_sum_of=Order.AmountTotal,
          where=lambda row: row.ShippedDate is None)
 
-Rule.sum(derive=Order.AmountTotal, as_sum_of=OrderDetail.Amount)
+Rule.sum(derive=Order.AmountTotal,
+         as_sum_of=OrderDetail.Amount)
 
-Rule.formula(derive=OrderDetail.Amount, as_expression=lambda row: row.UnitPrice * row.Quantity)
-Rule.copy(derive=OrderDetail.UnitPrice, from_parent=Product.UnitPrice)
+Rule.formula(derive=OrderDetail.Amount,
+             as_expression=lambda row: row.UnitPrice * row.Quantity)
+Rule.copy(derive=OrderDetail.UnitPrice,
+          from_parent=Product.UnitPrice)
 ```
 
 The specification addresses around a
