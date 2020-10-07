@@ -105,7 +105,7 @@ Logic Phase:		FLUSH   (sqlalchemy flush processing       	 - 2020-10-06 08:01:37
 
 ```
 
-#### Step 2 - Transfer Funds
+#### Step 2 - Transfer Funds: $10 from checking to savings
 
 Operates as follows:
 1. Client inserts a `TRANSFERFUND` row 
