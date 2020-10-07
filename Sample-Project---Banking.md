@@ -2,6 +2,10 @@
 This illustrates complex logic, including multiple sums,
 integrated with Python event.
 
+## Data Model
+<figure><img src="../raw/master/images/banking/BankingDemoSchema.PNG" width="800"></figure>
+
+
 ## Logic
 ```python
 def activate_basic_rules():
@@ -53,9 +57,6 @@ def activate_basic_rules():
 
     Rule.commit_row_event(on_class=TRANSFERFUND, calling=transfer_funds)
 ```
-
-## Data Model
-<figure><img src="../raw/master/images/banking/BankingDemoSchema.PNG" width="800"></figure>
 
 ## Sample Transactions in `transfer_funds.py`
 Let's explore [`banking/tests/transfer_funds.py`](../blob/master/banking/tests/transfer_funds.py)
