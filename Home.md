@@ -46,7 +46,7 @@ it is time-consuming, complex and error-prone.
 
 #### Solution: Rules - 40X more concise, extensible, manageable
 
-The first 5 rules shown below represent the same logic
+Now there is an alternative.  The first 5 rules shown below represent the same logic
 as [this hand-coded alternative](by-code).
 
 Logic consists of rules _and_ Python:
