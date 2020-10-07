@@ -34,11 +34,15 @@ and rollup to AmountTotal / Balance to check CreditLimit
 * **Ship / Unship an Order (Adjust Balance) -** when an Order's DateShippped
 is changed, adjust the Customers balance
 
+> Note: the `test` asserts fail since counts are not implemented
+>in the legacy code
+
 ## Legacy code
 These requirements required about 200 lines of legacy code (not counting shareable logic in utils):
-* 20 in `__init__.py` to set up listeners ([code here](../blob/master/nw/logic/__init__.py))
+* 30 in `nw/logic/legacy/setup.py` to set up listeners ([code here](../blob/master/nw/logic/legacy/setup.py))
 * 90 in `nw/logic/legacy/order_code.py` for Order code ([code here](../blob/master/nw/logic/legacy/order_code.py))
 * 90 in `nw/logic/legacy/order_detail_code.py` for OrderDetail code ([code here](../blob/master/nw/logic/legacy/order_detail_code.py))
+* 20 in `nw/logic/legacy/customer_code.py` for OrderDetail code ([code here](../blob/master/nw/logic/legacy/customer_code.py))
 
 The by-hand code **does not** address the cascade of ShippedDate into OrderDetails, nor its adjustment to Products.
 
