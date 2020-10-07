@@ -3,6 +3,8 @@ This illustrates complex logic, including multiple sums,
 integrated with Python event.
 
 ## Data Model
+`Customers` have `Checking` and `Savings` accounts, with details for deposits and withdrawals.
+
 <figure><img src="../raw/master/images/banking/BankingDemoSchema.PNG" width="800"></figure>
 
 
