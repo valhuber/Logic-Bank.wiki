@@ -22,7 +22,7 @@ Rule.sum(derive=Order.AmountTotal,
 Rule.formula(derive=OrderDetail.Amount,
              as_expression=lambda row: row.UnitPrice * row.Quantity)
 Rule.copy(derive=OrderDetail.UnitPrice,
-             from_parent=Product.UnitPrice)
+          from_parent=Product.UnitPrice)
 ```
 
 The specification addresses around a
