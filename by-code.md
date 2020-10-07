@@ -32,11 +32,11 @@ and rollup to AmountTotal / Balance to check CreditLimit
 is changed, adjust the Customers balance
 
 ## Legacy code
-These requirements required about 200 lines of legacy code (not counting shareable logic in utils):
-* 30 in `nw/logic/legacy/setup.py` to set up listeners ([code here](../blob/master/nw/logic/legacy/setup.py))
+These requirements required over 200 lines of legacy code (not counting shareable logic in utils):
+* 45 in `nw/logic/legacy/setup.py` to set up listeners ([code here](../blob/master/nw/logic/legacy/setup.py))
 * 90 in `nw/logic/legacy/order_code.py` for Order code ([code here](../blob/master/nw/logic/legacy/order_code.py))
 * 90 in `nw/logic/legacy/order_detail_code.py` for OrderDetail code ([code here](../blob/master/nw/logic/legacy/order_detail_code.py))
-* 20 in `nw/logic/legacy/customer_code.py` for OrderDetail code ([code here](../blob/master/nw/logic/legacy/customer_code.py))
+* 27 in `nw/logic/legacy/customer_code.py` for OrderDetail code ([code here](../blob/master/nw/logic/legacy/customer_code.py))
 
 To facilitate comparison, the legacy code is strictly focused on the 5 rules above:
 
