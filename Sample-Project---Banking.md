@@ -1,6 +1,6 @@
 # Banking 
 This illustrates complex logic, including multiple sums,
-integrated with Python event.
+integrated with a Python event.
 
 ## Data Model
 `Customers` have `Checking` and `Savings` accounts, with `_Trans` details for deposits and withdrawals.
@@ -11,7 +11,7 @@ integrated with Python event.
 ## Logic
 The logic rolls up the transaction / accounts into the customer, and verifies the balance.
 
-It also provides for `Transfer_Funds`, explored below.
+It also provides for `TRANSFERFUND`, explored below.
 
 ```python
 def activate_basic_rules():
